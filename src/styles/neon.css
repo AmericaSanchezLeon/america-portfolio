@@ -55,10 +55,10 @@
   --rose: #ff4f97;
   --lavender: #9a62f2;
   --cobalt: #2f5fd6;
-  --lit: #ffc86b;
+  --lit: #ffd27a;
   --smear-blend: screen;
   --smear-rest: 0.75;
-  --rest-blur: 1.8px;
+  --rest-blur: 1.2px;
   --glow: rgba(244, 179, 94, 0.32);
   --grain-blend: screen;
   --grain-opacity: 0.11;
@@ -80,7 +80,7 @@
   --cobalt: #2d62c4;
   --smear-blend: multiply;
   --lit: #ffd27a;
-  --smear-rest: 0.4;
+  --smear-rest: 0.14;
   --rest-blur: 1.6px;
   --glow: transparent;
   --grain-blend: multiply;
@@ -298,7 +298,8 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   background: linear-gradient(180deg, var(--c), transparent);
   filter: blur(10px); opacity: 0.45; pointer-events: none;
 }
-:root[data-theme='day'] .spine::after { opacity: 0.2; }
+:root[data-theme='day'] .spine::after { display: none; }
+@media (hover: none) { .spine__btn { --rest-blur: 0.5px; } .spine__streak { opacity: 0.3; } }
 
 .spine__btn {
   position: relative; isolation: isolate;
@@ -318,10 +319,12 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   position: absolute; inset: 0 -18%; z-index: 1; pointer-events: none;
   background: var(--c);
   filter: url(#streak);
-  opacity: 0.45; mix-blend-mode: var(--smear-blend);
+  opacity: 0.55; mix-blend-mode: var(--smear-blend);
   transition: opacity 450ms ease;
 }
-.spine--lit .spine__btn { color: var(--lit); }
+.spine--lit .spine__btn { color: var(--lit); --rest-blur: 0.6px; }
+.spine--lit .spine__streak { opacity: 0.3; }
+:root[data-theme='day'] .spine--deep .spine__btn { color: #fff1d6; }
 .spine--lit .spine__title { text-shadow: 0 0 0.35em rgba(255, 190, 90, 0.75), 0 0 1.2em rgba(255, 160, 60, 0.45); }
 :root[data-theme='day'] .spine--lit .spine__btn { color: #fff1d6; }
 :root[data-theme='day'] .spine--lit .spine__title { text-shadow: none; }
@@ -375,10 +378,10 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 
 .spread {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  margin: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3.5rem) 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, var(--paper)), var(--paper) 26rem);
-  border-top: 0.5rem solid var(--c);
-  box-shadow: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.6);
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(0rem, 2vw, 2rem);
+  /* The opened book's light washes the ground; no panel edges. */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 30%, var(--bg)), color-mix(in srgb, var(--c) 8%, var(--bg)) 30rem, var(--bg) 60rem);
   animation: open 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
   scroll-margin-top: 4.5rem;
 }
@@ -401,7 +404,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.92; text-wrap: balance;
 }
 .spread__title:focus { outline: none; }
-.spread__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 1rem; color: var(--c); font-weight: 600; font-size: 0.9375rem; }
+.spread__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 1rem; color: color-mix(in srgb, var(--c) 45%, #fff); font-weight: 600; font-size: 0.9375rem; }
 :root[data-theme='day'] .spread__meta { color: var(--ink-2); }
 
 .prose { margin-top: 1.75rem; max-width: 66ch; color: var(--ink-2); }
@@ -460,12 +463,6 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start;
 }
 .portrait { position: relative; isolation: isolate; overflow: hidden; }
-.portrait::before {
-  content: ''; position: absolute; inset: 0 -12%; z-index: 1;
-  background: var(--photo) center / cover;
-  filter: grayscale(1) url(#streak); opacity: 0.45; mix-blend-mode: screen; pointer-events: none;
-}
-:root[data-theme='day'] .portrait::before { mix-blend-mode: multiply; opacity: 0.25; }
 .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(0.92); }
 .portrait::after {
   content: ''; position: absolute; inset: 0;

@@ -16,7 +16,7 @@ export default function Practice() {
     <section className="practice" id="practice" aria-labelledby="practice-title">
       <h2 id="practice-title" className="section-title">{t.practice}</h2>
       <div className="practice__grid">
-        <figure className="portrait" style={{ '--photo': 'url(/assets/profile-photo.jpg)' }}>
+        <figure className="portrait">
           <img src="/assets/profile-photo.jpg" alt={t.photoAlt} loading="lazy" />
         </figure>
         <div className="practice__text">

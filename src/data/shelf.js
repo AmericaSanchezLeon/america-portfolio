@@ -1,7 +1,7 @@
 import projectsData from './projectsData.json';
 
 // Neon stops from the reference: amber, coral, rose, lavender, cobalt.
-const NIGHT = ['#ffad33', '#ff6f4e', '#ff4f97', '#9a62f2', '#2f5fd6'];
+const NIGHT = ['#ffad33', '#ff6f4e', '#ff4f97', '#9a62f2', '#1f45b5'];
 const DAY = ['#e0901f', '#e2603e', '#d8467f', '#7a5bd0', '#2d62c4'];
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -32,6 +32,7 @@ export const shelf = projectsData.map((p, i) => {
     height: HEIGHTS[i % HEIGHTS.length],
     // The cobalt end carries lit amber lettering, as in the reference.
     lit: t >= 0.9,
+    deep: t >= 0.8,
   };
 });
 

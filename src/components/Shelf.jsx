@@ -36,7 +36,7 @@ export default function Shelf({ books, selectedTag, onTag, openId, onOpen }) {
           return (
             <li
               key={book.id}
-              className={book.lit ? 'spine spine--lit' : 'spine'}
+              className={`spine${book.lit ? ' spine--lit' : ''}${book.deep ? ' spine--deep' : ''}`}
               style={{
                 '--c-night': book.night,
                 '--c-day': book.day,
