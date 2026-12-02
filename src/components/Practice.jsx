@@ -16,7 +16,7 @@ export default function Practice() {
     <section className="practice" id="practice" aria-labelledby="practice-title">
       <h2 id="practice-title" className="section-title">{t.practice}</h2>
       <div className="practice__grid">
-        <figure className="portrait">
+        <figure className="portrait" style={{ '--photo': 'url(/assets/profile-photo.jpg)' }}>
           <img src="/assets/profile-photo.jpg" alt={t.photoAlt} loading="lazy" />
         </figure>
         <div className="practice__text">
@@ -28,7 +28,7 @@ export default function Practice() {
         </div>
       </div>
 
-      <h3 className="sub-title sub-title--rule">{t.toolkit}</h3>
+      <h3 className="toolkit__title">{t.toolkit}</h3>
       <div className="toolkit">
         {Object.entries(GROUPS).map(([group, names]) => (
           <div key={group} className="toolkit__group">

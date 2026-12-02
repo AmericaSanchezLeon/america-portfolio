@@ -36,7 +36,7 @@ export default function Shelf({ books, selectedTag, onTag, openId, onOpen }) {
           return (
             <li
               key={book.id}
-              className="spine"
+              className={book.lit ? 'spine spine--lit' : 'spine'}
               style={{
                 '--c-night': book.night,
                 '--c-day': book.day,
@@ -54,6 +54,7 @@ export default function Shelf({ books, selectedTag, onTag, openId, onOpen }) {
                 onClick={() => onOpen(book.id)}
               >
                 <span className="spine__smear" aria-hidden="true" />
+                <span className="spine__streak" aria-hidden="true" />
                 <span className="spine__tag" aria-hidden="true">{tag(book.tags[0])}</span>
                 <span className="spine__title" aria-hidden="true">{p.name}</span>
                 <span className="spine__year" aria-hidden="true">{projectYear(book)}</span>
@@ -62,7 +63,6 @@ export default function Shelf({ books, selectedTag, onTag, openId, onOpen }) {
           );
         })}
       </ul>
-      <div className="shelf__board" aria-hidden="true" />
     </section>
   );
 }
